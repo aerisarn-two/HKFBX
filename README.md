@@ -27,8 +27,15 @@ know about each other.
 | `LeanMeshIO` | the raw FBX node tree |
 | `Mopper.Native` | Havok's own spline codec |
 
-They come from GitHub Packages. See `nuget.config`: it names the feed and takes
+GitHub Packages carries the dependencies. See `nuget.config`: it names the feed and takes
 credentials from `GITHUB_USERNAME` and `GITHUB_TOKEN`, so no secret is committed.
+
+To publish `HKFBX` to NuGet.org on tag pushes, register a Trusted Publishing
+policy for `aerisarn-two/HKFBX`, workflow `release.yml`, environment `nuget`,
+allowing new packages and versions of `HKFBX`. The default NuGet profile is
+`aerisarn`. Set the Actions repository variable `NUGET_USER` to override it
+or to enable a fork with its own policy. NuGet.org-only installs
+require all three dependencies above to be available there.
 
 ### Why the codec is a native process
 
